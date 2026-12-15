@@ -8,9 +8,9 @@
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F6F6F4;--card:#FFFFFF;--line:#E4E4E0;--ink:#1B1B1A;--sub:#5E5E59;--soft:#EBEBE7;--acc:#1F4D43;--acc-soft:#EEF3F1}
+:root{--bg:#FFFFFF;--card:#FFFFFF;--line:#E4E4E0;--ink:#1B1B1A;--sub:#5E5E59;--soft:#EBEBE7;--acc:#1F4D43;--acc-soft:#EEF3F1}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;line-height:1.5}
 a{color:var(--acc)}
@@ -21,6 +21,8 @@ button,input,select{font:inherit;color:inherit}
 h1,.logo{font-family:'Neujoh','Noto Sans KR',system-ui,sans-serif}
 h1{font-size:clamp(32px,5.4vw,46px);letter-spacing:-.01em;line-height:1.2}
 .logo{font-size:24px}
+/* 첫 화면 제목만 명조 (고운바탕, SIL OFL) */
+.title-serif{font-family:'Gowun Batang',serif;font-weight:700;letter-spacing:-.02em;line-height:1.3;font-size:clamp(28px,4.6vw,40px)}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 header{background:var(--card);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
@@ -93,7 +95,7 @@ footer.wrap{padding-top:8px;padding-bottom:40px;font-size:12px;color:#6B6B66}
 <main class="wrap">
   <!-- 입력 화면 -->
   <section id="input-view">
-    <h1>남은 실로 뭘 만들 수 있을까?</h1>
+    <h1 class="title-serif">남은 실로 뭘 만들 수 있을까?</h1>
     <p class="lead">남은 실의 무게, 색, 굵기를 넣으면 그 실에 어울리는 라벨리 도안을 찾아 줘요.</p>
     <form id="form" class="panel" style="margin-top:24px">
       <div id="yarns"></div>
