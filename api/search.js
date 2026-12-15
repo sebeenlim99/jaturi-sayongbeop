@@ -5,17 +5,28 @@ const J = require('../match.js');
 const BASE = 'https://api.ravelry.com';
 const CRAFTS = { knitting: '대바늘', crochet: '코바늘' };
 const KINDS = { all: '', small: 'ornament', hat: 'hat', scarf: 'scarf', toy: 'toy', home: 'coaster' };
+// 옷은 검색어 대신 라벨리 도안 분류(clothing)로 거름
+const CATEGORY = { clothes: 'clothing' };
 
 function auth() {
-  const u = process.env.RAVELRY_USERNAME, p = process.env.RAVELRY_PASSWORD;
+  const u = (process.env.RAVELRY_USERNAME || '').trim(), p = (process.env.RAVELRY_PASSWORD || '').trim();
   if (!u || !p) return null;
   return 'Basic ' + Buffer.from(u + ':' + p).toString('base64');
 }
 
 async function rav(path, params, key) {
   const qs = new URLSearchParams(params).toString();
-  const r = await fetch(BASE + path + (qs ? '?' + qs : ''), { headers: { Authorization: key } });
-  if (!r.ok) throw new Error('ravelry ' + r.status);
+  const r = await fetch(BASE + path + (qs ? '?' + qs : ''), {
+    headers: {
+      Authorization: key,
+      Accept: 'application/json',
+      'User-Agent': 'jaturi-sayongbeop/1.0 (+https://jaturi-sayongbeop.vercel.app; gudi.goodi.web@gmail.com)'
+    }
+  });
+  if (!r.ok) {
+    const body = (await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300);
+    throw new Error('ravelry ' + r.status + ' ' + path + ' ' + body);
+  }
   return r.json();
 }
 
@@ -40,6 +51,7 @@ module.exports = async (req, res) => {
       for (const craft of crafts) {
         const params = { weight: g.weight, craft, photo: 'yes', sort: 'best', page_size: '40' };
         if (query) params.query = query;
+        if (CATEGORY[body.kind]) params.pc = CATEGORY[body.kind];
         if (freeOnly) params.availability = 'free';
         const s = await rav('/patterns/search.json', params, key);
         const ids = (s.patterns || []).map((p) => p.id);

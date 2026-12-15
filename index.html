@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>자투리사용법 — 남은 실로 뜰 수 있는 도안 찾기</title>
-<meta name="description" content="남은 실의 무게·색·굵기를 넣으면 그 실로 뜰 수 있는 라벨리 도안을 찾아 줘요.">
+<meta name="description" content="남은 실의 무게, 색, 굵기를 넣으면 그 실로 뜰 수 있는 라벨리 도안을 찾아 줘요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -86,8 +86,8 @@ footer.wrap{padding-top:8px;padding-bottom:40px;font-size:12px;color:#6B6B66}
 <main class="wrap">
   <!-- 입력 화면 -->
   <section id="input-view">
-    <h1>남은 실, 뭐 뜰 수 있을까?</h1>
-    <p class="lead">남은 실 뭉치의 무게·색·굵기를 넣으면 그 실로 뜰 수 있는 라벨리 도안을 찾아 줘요. 굵기가 같은 실끼리는 합쳐서 배색 도안도 찾아요.</p>
+    <h1>남은 실로 뭘 만들 수 있을까?</h1>
+    <p class="lead">남은 실의 무게, 색, 굵기를 넣으면 그 실에 어울리는 라벨리 도안을 찾아 줘요.</p>
     <form id="form" class="panel" style="margin-top:24px">
       <div id="yarns"></div>
       <button type="button" class="btn" id="add" style="margin-top:12px">+ 실 뭉치 추가</button>
@@ -102,11 +102,12 @@ footer.wrap{padding-top:8px;padding-bottom:40px;font-size:12px;color:#6B6B66}
         <label class="field">만들고 싶은 것
           <select id="kind" style="min-width:180px">
             <option value="all">아무거나</option>
-            <option value="small">오너먼트 · 작은 소품</option>
+            <option value="small">오너먼트, 작은 소품</option>
             <option value="hat">모자</option>
-            <option value="scarf">목도리 · 넥워머</option>
+            <option value="scarf">목도리, 넥워머</option>
+            <option value="clothes">옷</option>
             <option value="toy">인형</option>
-            <option value="home">코스터 · 생활 소품</option>
+            <option value="home">코스터, 생활 소품</option>
           </select>
         </label>
         <label class="check"><input type="checkbox" id="free"> 무료 도안만</label>
@@ -146,7 +147,7 @@ footer.wrap{padding-top:8px;padding-bottom:40px;font-size:12px;color:#6B6B66}
 
 <footer class="wrap">
   <p style="margin:0 0 6px">자투리사용법은 개인 프로젝트 <a href="https://www.instagram.com/gudi.goodi/" target="_blank" rel="noopener">굳이 Goodi</a>가 만든 사이트예요. Ravelry가 만들거나 운영하는 서비스가 아니에요.</p>
-  <p style="margin:0 0 6px">도안 정보와 사진 출처: <a href="https://www.ravelry.com" target="_blank" rel="noopener">Ravelry</a> API · 사진과 도안의 저작권은 각 디자이너와 사진 게시자에게 있어요. 필요한 실 길이는 추정치예요.</p>
+  <p style="margin:0 0 6px">도안 정보와 사진 출처: <a href="https://www.ravelry.com" target="_blank" rel="noopener">Ravelry</a> API. 사진과 도안의 저작권은 각 디자이너와 사진 게시자에게 있어요. 필요한 실 길이는 추정치예요.</p>
   <p style="margin:0">입력한 실 정보는 검색에만 쓰고 저장하지 않아요. 라벨리 도안 정보는 같은 검색이 빨라지도록 최대 1시간 임시 보관한 뒤 버려요. 사진은 라벨리에 있는 것을 그대로 불러와 보여 줘요.</p>
 </footer>
 
@@ -177,7 +178,7 @@ footer.wrap{padding-top:8px;padding-bottom:40px;font-size:12px;color:#6B6B66}
   let craft = 'any', tab = 'all', state = null;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-  function wLabel(id) { const w = J.weightById(id); return w.ko + ' (' + w.en + ')'; }
+  function wLabel(id) { const w = J.weightById(id); return w.ko + ' (' + w.en + ', ' + w.mm + ')'; }
 
   function addRow(v) {
     if (yarnsBox.children.length >= MAX) return;
@@ -241,7 +242,7 @@ footer.wrap{padding-top:8px;padding-bottom:40px;font-size:12px;color:#6B6B66}
     let data = null, demo = false;
     try {
       const r = await fetch('api/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req) });
-      if (r.ok) data = await r.json();
+      if (r.ok) data = await r.json(); else { const t = await r.text(); console.warn('search failed', r.status, t); window.__lastError = t; }
     } catch (err) { /* 연결 전이면 예시 데이터로 */ }
     if (!data) { data = demoSearch(req); demo = true; }
     data.cards.forEach((c, i) => { c.rank = i; });
@@ -259,10 +260,10 @@ footer.wrap{padding-top:8px;padding-bottom:40px;font-size:12px;color:#6B6B66}
     $('#demo-note').hidden = !state.demo;
     const groups = J.groupByWeight(yarns);
     const total = groups.reduce((s, g) => s + g.total, 0);
-    $('#sum-line').textContent = '남은 실 ' + yarns.length + '뭉치 · 총 약 ' + total + 'm (여유분 15% 빼고 계산)';
+    $('#sum-line').textContent = '남은 실 ' + yarns.length + '뭉치, 총 약 ' + total + 'm (여유분 15% 빼고 계산)';
     $('#chips').innerHTML = yarns.map((y) =>
-      '<div class="chip"><span class="dot" style="background:' + esc(y.hex) + '"></span><div><b>' + esc(y.name) + ' · ' + y.grams + 'g</b><span>' +
-      esc(y.fiber) + ' · ' + esc(J.weightById(y.weight).ko) + ' · 약 ' + J.yarnMeters(y) + 'm</span></div></div>').join('');
+      '<div class="chip"><span class="dot" style="background:' + esc(y.hex) + '"></span><div><b>' + esc(y.name) + ' ' + y.grams + 'g</b><span>' +
+      esc(y.fiber) + ', ' + esc(J.weightById(y.weight).ko) + ' ' + esc(J.weightById(y.weight).mm) + ', 약 ' + J.yarnMeters(y) + 'm</span></div></div>').join('');
 
     let list = state.cards.filter((c) => (tab === 'all' || c.craft === tab) && (!$('#free2').checked || c.free));
     const s = $('#sort').value;
@@ -283,7 +284,7 @@ footer.wrap{padding-top:8px;padding-bottom:40px;font-size:12px;color:#6B6B66}
       '<div class="strip" aria-hidden="true">' + strip + '</div>' +
       '<div class="body">' +
         '<div class="tags"><span class="tag g">' + esc(c.craft) + '</span><span class="tag">' + (c.yarns.length > 1 ? c.yarns.length + '색 배색' : '1색') +
-        '</span><span class="tag">' + esc(J.weightById(c.weight).ko) + '</span><span class="tag">' + (c.free ? '무료' : esc(c.price || '유료')) + '</span></div>' +
+        '</span><span class="tag">' + esc(J.weightById(c.weight).ko) + ' ' + esc(J.weightById(c.weight).mm) + '</span><span class="tag">' + (c.free ? '무료' : esc(c.price || '유료')) + '</span></div>' +
         '<h2>' + esc(c.name) + '</h2>' +
         (c.designer ? '<p class="by">' + esc(c.designer) + '</p>' : '') +
         '<div class="uses">' + uses + '</div>' +

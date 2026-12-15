@@ -2,14 +2,15 @@
 (function (root) {
   // 굵기별 100g당 평균 길이(m). 실제 실마다 다르니 추정치로만 씀.
   const WEIGHTS = [
-    { id: 'lace',        ko: '레이스 · 합사',     en: 'Lace',        mPer100g: 600 },
-    { id: 'fingering',   ko: '극세사',            en: 'Fingering',   mPer100g: 400 },
-    { id: 'sport',       ko: '세사',              en: 'Sport',       mPer100g: 300 },
-    { id: 'dk',          ko: '세사 ~ 중세사',      en: 'DK',          mPer100g: 230 },
-    { id: 'worsted',     ko: '중세사',            en: 'Worsted',     mPer100g: 190 },
-    { id: 'aran',        ko: '중태사',            en: 'Aran',        mPer100g: 160 },
-    { id: 'bulky',       ko: '극태사',            en: 'Bulky',       mPer100g: 110 },
-    { id: 'super-bulky', ko: '왕극태사',          en: 'Super Bulky', mPer100g: 70 }
+    // mm는 대바늘 권장 호수 (Craft Yarn Council 기준 범위)
+    { id: 'lace',        ko: '합사',        en: 'Lace',        mm: '1.5~2.25mm', mPer100g: 600 },
+    { id: 'fingering',   ko: '극세사',      en: 'Fingering',   mm: '2.25~3.25mm', mPer100g: 400 },
+    { id: 'sport',       ko: '세사',        en: 'Sport',       mm: '3.25~3.75mm', mPer100g: 300 },
+    { id: 'dk',          ko: '세사~중세사', en: 'DK',          mm: '3.75~4.5mm', mPer100g: 230 },
+    { id: 'worsted',     ko: '중세사',      en: 'Worsted',     mm: '4.5~5.5mm', mPer100g: 190 },
+    { id: 'aran',        ko: '중태사',      en: 'Aran',        mm: '5~6mm', mPer100g: 160 },
+    { id: 'bulky',       ko: '극태사',      en: 'Bulky',       mm: '5.5~8mm', mPer100g: 110 },
+    { id: 'super-bulky', ko: '왕극태사',    en: 'Super Bulky', mm: '8~12mm', mPer100g: 70 }
   ];
   const SPARE = 0.15;          // 여유분 15%는 빼고 계산
   const YARD = 0.9144;
