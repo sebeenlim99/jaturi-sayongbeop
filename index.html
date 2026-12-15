@@ -15,6 +15,12 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;line-height:1.5}
 a{color:var(--acc)}
 button,input,select{font:inherit;color:inherit}
+/* 느좋체 (디셋, SIL OFL 1.1) 제목에만 사용 */
+@font-face{font-family:'Neujoh';src:url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610081905@r/r/%EB%8A%90%EC%A2%8B%EC%B2%B4R.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Neujoh';src:url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610081905@r/r/%EB%8A%90%EC%A2%8B%EC%B2%B4B.woff2') format('woff2');font-weight:700;font-display:swap}
+h1,.logo{font-family:'Neujoh','Noto Sans KR',system-ui,sans-serif}
+h1{font-size:clamp(32px,5.4vw,46px);letter-spacing:-.01em;line-height:1.2}
+.logo{font-size:24px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 header{background:var(--card);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
@@ -23,7 +29,7 @@ header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-con
 .btn.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:500}
 .btn.primary:disabled{opacity:.6;cursor:wait}
 main.wrap{padding-top:36px;padding-bottom:56px}
-h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.3;letter-spacing:-.02em}
+h1{margin:0}
 .lead{margin:8px 0 0;color:var(--sub);font-size:15px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
 .yarn{display:grid;grid-template-columns:52px minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.4fr) minmax(0,1fr) 44px;gap:10px;align-items:end;padding:14px 0;border-bottom:1px solid var(--line)}
