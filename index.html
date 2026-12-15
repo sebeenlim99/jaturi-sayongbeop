@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자투리사용법 — 남은 실로 뜰 수 있는 도안 찾기</title>
+<meta name="description" content="남은 실의 무게·색·굵기를 넣으면 그 실로 뜰 수 있는 라벨리 도안을 찾아 줘요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F6F4;--card:#FFFFFF;--line:#E4E4E0;--ink:#1B1B1A;--sub:#5E5E59;--soft:#EBEBE7;--acc:#1F4D43;--acc-soft:#EEF3F1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;line-height:1.5}
+a{color:var(--acc)}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;background:none;border:0;padding:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #CFCFCA;background:var(--card);cursor:pointer;text-decoration:none;font-size:14px}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:500}
+.btn.primary:disabled{opacity:.6;cursor:wait}
+main.wrap{padding-top:36px;padding-bottom:56px}
+h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.3;letter-spacing:-.02em}
+.lead{margin:8px 0 0;color:var(--sub);font-size:15px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.yarn{display:grid;grid-template-columns:52px minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.4fr) minmax(0,1fr) 44px;gap:10px;align-items:end;padding:14px 0;border-bottom:1px solid var(--line)}
+.yarn:last-of-type{border-bottom:0}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--sub);min-width:0}
+.field input,.field select{height:44px;border:1px solid #CFCFCA;border-radius:8px;padding:0 10px;background:#fff;font-size:15px;color:var(--ink);width:100%}
+.field input[type=color]{padding:4px;cursor:pointer}
+.est{font-size:12px;color:var(--sub);grid-column:2/-1;margin-top:-4px}
+.icon-btn{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.opts{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin-top:20px}
+.seg{display:flex;gap:4px;padding:4px;background:var(--soft);border-radius:10px}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:7px;background:transparent;color:#4A4A46;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.check{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:14px;cursor:pointer}
+.notice{padding:12px 16px;border-radius:8px;background:#FFF6E0;border:1px solid #EED9A4;font-size:14px;color:#5B4A1E}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chip{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.dot{width:32px;height:32px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex:none}
+.chip b{display:block;font-size:14px;font-weight:500}
+.chip span{font-size:12px;color:var(--sub)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);margin:24px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.photo{position:relative;aspect-ratio:4/3;background:var(--soft);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8A8A84;font-size:13px}
+.strip{display:flex;height:8px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex-grow:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:3px 8px;background:#F1F1EE;color:#4A4A46;border-radius:4px}
+.tag.g{background:var(--acc-soft);color:var(--acc)}
+.card h2{margin:0;font-size:17px;line-height:1.4}
+.by{margin:-6px 0 0;font-size:13px;color:var(--sub)}
+.uses{font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 10px}
+.uses i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid rgba(0,0,0,.12)}
+.meter{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.meter .row{display:flex;justify-content:space-between;font-size:13px}
+.meter .track{height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.meter .fill{height:100%;background:var(--acc)}
+.more{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:14px;font-weight:500;text-decoration:none}
+.empty{padding:48px 20px;text-align:center;color:var(--sub)}
+footer.wrap{padding-top:8px;padding-bottom:40px;font-size:12px;color:#6B6B66}
+[hidden]{display:none!important}
+@media (max-width:760px){
+  .yarn{grid-template-columns:52px minmax(0,1.3fr) minmax(0,1fr) 44px}
+  .yarn [name=del]{grid-column:4;grid-row:1}
+  .yarn .w-field{grid-column:1/3;grid-row:2}.yarn .m-field{grid-column:3/5;grid-row:2}
+  .yarn .est{grid-column:1/-1;grid-row:3;margin-top:0}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <button class="logo" id="home" type="button" aria-label="자투리사용법 처음으로">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F4D43" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5 9c4 1 10 1 14 0M4 13c5 1.5 11 1.5 16 0M6 17c4 1 8 1 12 0"/></svg>
+    자투리사용법
+  </button>
+  <button class="btn" id="back" type="button" hidden>실 다시 입력하기</button>
+</div></header>
+
+<main class="wrap">
+  <!-- 입력 화면 -->
+  <section id="input-view">
+    <h1>남은 실, 뭐 뜰 수 있을까?</h1>
+    <p class="lead">남은 실 뭉치의 무게·색·굵기를 넣으면 그 실로 뜰 수 있는 라벨리 도안을 찾아 줘요. 굵기가 같은 실끼리는 합쳐서 배색 도안도 찾아요.</p>
+    <form id="form" class="panel" style="margin-top:24px">
+      <div id="yarns"></div>
+      <button type="button" class="btn" id="add" style="margin-top:12px">+ 실 뭉치 추가</button>
+      <div class="opts">
+        <div class="field">바늘
+          <div class="seg" role="group" aria-label="바늘 종류" id="craft-seg">
+            <button type="button" data-v="any" aria-pressed="true">상관없음</button>
+            <button type="button" data-v="knitting" aria-pressed="false">대바늘</button>
+            <button type="button" data-v="crochet" aria-pressed="false">코바늘</button>
+          </div>
+        </div>
+        <label class="field">만들고 싶은 것
+          <select id="kind" style="min-width:180px">
+            <option value="all">아무거나</option>
+            <option value="small">오너먼트 · 작은 소품</option>
+            <option value="hat">모자</option>
+            <option value="scarf">목도리 · 넥워머</option>
+            <option value="toy">인형</option>
+            <option value="home">코스터 · 생활 소품</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="free"> 무료 도안만</label>
+        <button class="btn primary" id="go" type="submit" style="margin-left:auto">도안 찾기</button>
+      </div>
+    </form>
+    <p style="margin:12px 0 0;font-size:13px;color:var(--sub)">길이는 굵기별 평균값으로 계산하고, 모자라지 않게 여유분 15%를 빼요. 실 라벨에 길이가 적혀 있으면 직접 넣어 주세요.</p>
+  </section>
+
+  <!-- 결과 화면 -->
+  <section id="result-view" hidden>
+    <div id="demo-note" class="notice" hidden style="margin-bottom:20px">라벨리 연결 전이라 예시 데이터로 보여 주고 있어요. 사진과 도안 이름은 실제가 아니에요.</div>
+    <p id="sum-line" style="margin:0 0 8px;font-size:14px;color:var(--sub)"></p>
+    <h1 id="sum-title"></h1>
+    <div class="chips" id="chips"></div>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="결과 바늘 종류" id="tab-seg">
+        <button type="button" data-v="all" aria-pressed="true">전체</button>
+        <button type="button" data-v="대바늘" aria-pressed="false">대바늘</button>
+        <button type="button" data-v="코바늘" aria-pressed="false">코바늘</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <label class="check"><input type="checkbox" id="free2"> 무료 도안만</label>
+        <label class="check">정렬
+          <select id="sort" style="border:0;background:transparent">
+            <option value="pct">실을 많이 쓰는 순</option>
+            <option value="best">라벨리 추천순</option>
+            <option value="small">조금만 쓰는 순</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>조건에 맞는 도안이 없어요. 바늘 종류나 '만들고 싶은 것'을 바꿔 보세요.</div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p style="margin:0 0 6px">자투리사용법은 개인 프로젝트 <a href="https://www.instagram.com/gudi.goodi/" target="_blank" rel="noopener">굳이 Goodi</a>가 만든 사이트예요. Ravelry가 만들거나 운영하는 서비스가 아니에요.</p>
+  <p style="margin:0 0 6px">도안 정보와 사진 출처: <a href="https://www.ravelry.com" target="_blank" rel="noopener">Ravelry</a> API · 사진과 도안의 저작권은 각 디자이너와 사진 게시자에게 있어요. 필요한 실 길이는 추정치예요.</p>
+  <p style="margin:0">입력한 실 정보는 검색에만 쓰고 저장하지 않아요. 라벨리 도안 정보는 같은 검색이 빨라지도록 최대 1시간 임시 보관한 뒤 버려요. 사진은 라벨리에 있는 것을 그대로 불러와 보여 줘요.</p>
+</footer>
+
+<template id="yarn-row">
+  <div class="yarn">
+    <label class="field">색<input type="color" name="hex" value="#8E2B3A" aria-label="실 색"></label>
+    <label class="field">색 이름<input type="text" name="name" placeholder="예: 버건디" maxlength="12"></label>
+    <label class="field">무게(g)<input type="number" name="grams" min="1" max="2000" inputmode="numeric" placeholder="42" required></label>
+    <label class="field w-field">굵기<select name="weight"></select></label>
+    <label class="field m-field">소재<select name="fiber">
+      <option>울</option><option>면</option><option>아크릴</option><option>혼방</option><option>모헤어</option><option>알파카</option><option>기타</option>
+    </select></label>
+    <button type="button" class="icon-btn" name="del" aria-label="이 실 뭉치 빼기">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="est"></div>
+  </div>
+</template>
+
+<script src="match.js"></script>
+<script>
+(function () {
+  const J = window.Jaturi;
+  const $ = (s) => document.querySelector(s);
+  const yarnsBox = $('#yarns');
+  const tpl = $('#yarn-row');
+  const MAX = 8;
+  let craft = 'any', tab = 'all', state = null;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function wLabel(id) { const w = J.weightById(id); return w.ko + ' (' + w.en + ')'; }
+
+  function addRow(v) {
+    if (yarnsBox.children.length >= MAX) return;
+    const row = tpl.content.firstElementChild.cloneNode(true);
+    const sel = row.querySelector('[name=weight]');
+    J.WEIGHTS.forEach((w) => { const o = document.createElement('option'); o.value = w.id; o.textContent = wLabel(w.id); sel.appendChild(o); });
+    sel.value = 'worsted';
+    if (v) { row.querySelector('[name=hex]').value = v.hex; row.querySelector('[name=name]').value = v.name; row.querySelector('[name=grams]').value = v.grams; sel.value = v.weight; row.querySelector('[name=fiber]').value = v.fiber; }
+    row.addEventListener('input', () => updateEst(row));
+    row.querySelector('[name=del]').addEventListener('click', () => { if (yarnsBox.children.length > 1) row.remove(); updateAdd(); });
+    yarnsBox.appendChild(row);
+    updateEst(row); updateAdd();
+  }
+  function readRow(row) {
+    return {
+      hex: row.querySelector('[name=hex]').value,
+      name: row.querySelector('[name=name]').value.trim(),
+      grams: Number(row.querySelector('[name=grams]').value) || 0,
+      weight: row.querySelector('[name=weight]').value,
+      fiber: row.querySelector('[name=fiber]').value
+    };
+  }
+  function updateEst(row) {
+    const y = readRow(row);
+    row.querySelector('.est').textContent = y.grams ? '약 ' + J.yarnMeters(y) + 'm로 계산해요' : '';
+  }
+  function updateAdd() { $('#add').hidden = yarnsBox.children.length >= MAX; }
+
+  addRow({ hex: '#8E2B3A', name: '버건디', grams: 42, weight: 'worsted', fiber: '울' });
+  addRow({ hex: '#8BA888', name: '세이지', grams: 25, weight: 'worsted', fiber: '면' });
+  $('#add').addEventListener('click', () => addRow());
+
+  function bindSeg(el, onPick) {
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      onPick(b.dataset.v);
+    });
+  }
+  bindSeg($('#craft-seg'), (v) => { craft = v; });
+  bindSeg($('#tab-seg'), (v) => { tab = v; render(); });
+  $('#free2').addEventListener('change', render);
+  $('#sort').addEventListener('change', render);
+
+  function show(view) {
+    $('#input-view').hidden = view !== 'input';
+    $('#result-view').hidden = view !== 'result';
+    $('#back').hidden = view !== 'result';
+    window.scrollTo(0, 0);
+  }
+  $('#back').addEventListener('click', () => show('input'));
+  $('#home').addEventListener('click', () => show('input'));
+
+  $('#form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const yarns = [...yarnsBox.children].map(readRow).filter((y) => y.grams > 0)
+      .map((y, i) => ({ ...y, name: y.name || ('실 ' + (i + 1)) }));
+    if (!yarns.length) return;
+    const go = $('#go'); go.disabled = true; go.textContent = '찾는 중…';
+    const req = { yarns, craft, kind: $('#kind').value, freeOnly: $('#free').checked };
+    let data = null, demo = false;
+    try {
+      const r = await fetch('api/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req) });
+      if (r.ok) data = await r.json();
+    } catch (err) { /* 연결 전이면 예시 데이터로 */ }
+    if (!data) { data = demoSearch(req); demo = true; }
+    data.cards.forEach((c, i) => { c.rank = i; });
+    state = { yarns, cards: data.cards, demo };
+    $('#free2').checked = req.freeOnly;
+    tab = 'all';
+    $('#tab-seg').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.v === 'all' ? 'true' : 'false'));
+    go.disabled = false; go.textContent = '도안 찾기';
+    render(); show('result');
+  });
+
+  function render() {
+    if (!state) return;
+    const { yarns } = state;
+    $('#demo-note').hidden = !state.demo;
+    const groups = J.groupByWeight(yarns);
+    const total = groups.reduce((s, g) => s + g.total, 0);
+    $('#sum-line').textContent = '남은 실 ' + yarns.length + '뭉치 · 총 약 ' + total + 'm (여유분 15% 빼고 계산)';
+    $('#chips').innerHTML = yarns.map((y) =>
+      '<div class="chip"><span class="dot" style="background:' + esc(y.hex) + '"></span><div><b>' + esc(y.name) + ' · ' + y.grams + 'g</b><span>' +
+      esc(y.fiber) + ' · ' + esc(J.weightById(y.weight).ko) + ' · 약 ' + J.yarnMeters(y) + 'm</span></div></div>').join('');
+
+    let list = state.cards.filter((c) => (tab === 'all' || c.craft === tab) && (!$('#free2').checked || c.free));
+    const s = $('#sort').value;
+    list = list.slice().sort(s === 'pct' ? (a, b) => b.pct - a.pct : s === 'small' ? (a, b) => a.need - b.need : (a, b) => a.rank - b.rank);
+    $('#sum-title').textContent = list.length ? '이 실로 뜰 수 있는 도안 ' + list.length + '개를 찾았어요' : '맞는 도안을 못 찾았어요';
+    $('#empty').hidden = list.length > 0;
+    $('#grid').innerHTML = list.map(cardHtml).join('');
+  }
+
+  function cardHtml(c) {
+    const strip = c.yarns.map((y) => '<span style="flex:' + y.m + ';background:' + esc(y.hex) + '"></span>').join('');
+    const uses = c.yarns.map((y) => '<span><i style="background:' + esc(y.hex) + '"></i>' + esc(y.name) + '</span>').join('');
+    const photo = c.photo
+      ? '<img src="' + esc(c.photo) + '" alt="' + esc(c.name) + ' 도안 사진" loading="lazy">'
+      : '<div class="ph">도안 사진</div>';
+    return '<article class="card">' +
+      '<div class="photo">' + photo + '</div>' +
+      '<div class="strip" aria-hidden="true">' + strip + '</div>' +
+      '<div class="body">' +
+        '<div class="tags"><span class="tag g">' + esc(c.craft) + '</span><span class="tag">' + (c.yarns.length > 1 ? c.yarns.length + '색 배색' : '1색') +
+        '</span><span class="tag">' + esc(J.weightById(c.weight).ko) + '</span><span class="tag">' + (c.free ? '무료' : esc(c.price || '유료')) + '</span></div>' +
+        '<h2>' + esc(c.name) + '</h2>' +
+        (c.designer ? '<p class="by">' + esc(c.designer) + '</p>' : '') +
+        '<div class="uses">' + uses + '</div>' +
+        '<div class="meter"><div class="row"><span style="color:var(--sub)">필요 ' + c.need + 'm / 내 실 ' + c.have + 'm</span><b style="font-weight:500">' + c.pct + '% 사용</b></div>' +
+        '<div class="track"><div class="fill" style="width:' + c.pct + '%"></div></div></div>' +
+        '<a class="more" href="' + esc(c.url) + '" target="_blank" rel="noopener">라벨리에서 도안 보기 ' +
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>' +
+      '</div></article>';
+  }
+
+  // 라벨리 연결 전 화면 확인용 예시 데이터 (실제 도안 아님)
+  function demoSearch(req) {
+    const base = [
+      ['Mini Mitten Ornament', 'crochet', 22, true], ['Tiny Stocking Ornament', 'knitting', 28, true],
+      ['Striped Baby Beanie', 'knitting', 100, true], ['Ear Warmer Headband', 'crochet', 70, true],
+      ['Granny Square Coasters', 'crochet', 60, true], ['Star Garland', 'crochet', 55, false],
+      ['Two-tone Cowl', 'knitting', 120, false], ['Little Bear Amigurumi', 'crochet', 45, true],
+      ['Ribbed Wrist Warmers', 'knitting', 85, true], ['Scrappy Bookmark', 'crochet', 15, true]
+    ];
+    const groups = J.groupByWeight(req.yarns);
+    let cards = [];
+    groups.forEach((g) => {
+      const pats = base
+        .filter((b) => req.craft === 'any' || b[1] === req.craft)
+        .filter((b) => !req.freeOnly || b[3])
+        .map((b, i) => ({ id: g.weight + i, name: b[0], permalink: '', yardage: Math.round(b[2] / 0.9144), free: b[3], price: b[3] ? '' : '[가격]',
+          craft: { name: b[1] === 'crochet' ? 'Crochet' : 'Knitting' }, pattern_author: { name: '[디자이너]' } }));
+      cards = cards.concat(J.matchPatterns(pats, g));
+    });
+    cards.forEach((c) => { c.url = 'https://www.ravelry.com/patterns'; });
+    return { cards };
+  }
+})();
+</script>
+</body>
+</html>
